@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "heading": "Written Journalism",
+      "cards": [
+        {
+          "publication": "4ZZZ",
+          "title": "Live Reviews at 4zzz.",
+          "text": [],
+          "link": "https://4zzz.org.au/reviews/live/sectionals-ra-ta-tas-and-wet-suits-it%E2%80%99s-still-secret",
+          "link_text": "See Article."
+        },
+        {
+          "publication": "Scenestr",
+          "title": "Scenestr.",
+          "text": [],
+          "link": "https://scenestr.com.au/music/op-ed-an-ode-to-brisbane-s-fortitude-valley-music-scene-20220930",
+          "link_text": "See Article."
+        },
+        {
+          "publication": "The Music",
+          "title": "Big Sound",
+          "text": [],
+          "link": "https://themusic.com.au/features/hear-us-roar-women-firing-up-bigsound-2022/WYlBTUxPTnE/15-09-22",
+          "link_text": "See Article."
+        }
+      ]
+    },
+    {
+      "heading": "4ZZZ",
+      "cards": [
+        {
+          "publication": "4ZZZ",
+          "title": "Megaherzzz",
+          "text": [
+            "Megaherzzz is the feminist program on Brisbane's local community radio station, 4ZZZ. Revisit the archives of past episodes."
+          ],
+          "link": "https://4zzz.org.au/program/megaherzzz",
+          "link_text": "See More."
+        },
+        {
+          "publication": "4ZZZ",
+          "title": "Recorded interviews across a variety of 4ZZZ shows",
+          "text": [
+            "An archive of recorded 4ZZZ podcasts. Including Megaherzzz and Talking Zeds.",
+            "Interview with Ameya from Keeping Brisbane Alive"
+          ],
+          "link": "https://podcasts.apple.com/au/podcast/megaherzzz/id1803976664",
+          "link_text": "Megaherzzz Podcast Recordings"
+        }
+      ]
+    }
+  ]
+}

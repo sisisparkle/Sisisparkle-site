@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SISI SPARKLE — Music and Arts Journalist</title>
+<meta name="description" content="Sisi Sparkle — music and arts journalist from Magandjin/Brisbane. Video interviews, music publications and stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bowlby+One&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-180.png">
+</head>
+<body data-page="home">
+
+<!-- Words, videos, links and photos are filled in from /content/*.json (edit them at /admin) -->
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Hi,<br>I'm <span class="name">Sisi<br>Sparkle</span></h1>
+    <span class="tag" id="tagline"></span>
+    <div id="intro-text"></div>
+  </div>
+
+  <div class="shots">
+    <img class="star-sticker" src="/images/sisi-star-logo.png" alt="">
+    <figure class="shot a">
+      <div class="tape"></div>
+      <div class="ph"><img alt=""></div>
+    </figure>
+    <figure class="shot b duo">
+      <div class="tape"></div>
+      <div class="ph"><img alt=""></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="boxes" role="tablist">
+    <button class="box active" data-panel="video" role="tab" aria-selected="true">
+      <div>
+        <span class="star">★</span>
+        <h3>Video<br>Interviews</h3>
+      </div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="box" data-panel="music" role="tab" aria-selected="false">
+      <div>
+        <span class="star">★</span>
+        <h3>Music<br>Publications</h3>
+      </div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="box" data-panel="stories" role="tab" aria-selected="false">
+      <div>
+        <span class="star">★</span>
+        <h3>My<br>Stories</h3>
+      </div>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <div class="panel open" id="panel-video"></div>
+  <div class="panel" id="panel-music"></div>
+  <div class="panel" id="panel-stories"></div>
+</section>
+
+<!-- ================= ABOUT + CONTACT ================= -->
+<div class="split">
+  <section class="about-block" id="about">
+    <h2 class="big-h">About <em>me</em></h2>
+    <div id="about-text"></div>
+  </section>
+  <section class="contact-block" id="contact">
+    <h2 class="big-h">Contact</h2>
+    <ul class="links" id="contact-links"></ul>
+  </section>
+</div>
+
+<script src="/site.js"></script>
+</body>
+</html>

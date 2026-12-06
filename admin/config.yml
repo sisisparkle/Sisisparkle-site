@@ -1,0 +1,124 @@
+# Decap CMS settings — this decides what you can edit at /admin
+backend:
+  name: github
+  repo: sisisparkle/Sisisparkle-site
+  branch: main
+  # login goes through Netlify's GitHub OAuth provider (default for the github backend)
+
+site_url: https://sisisparkle.com
+logo_url: /images/sisi-star-logo.png
+media_folder: images        # uploaded photos are saved here in the repo
+public_folder: /images      # ...and this is how the site links to them
+
+collections:
+  - name: site
+    label: Website
+    editor:
+      preview: false
+    files:
+
+      # ---------------- HOME / INTRO ----------------
+      - name: home
+        label: Intro & photos
+        file: content/home.json
+        fields:
+          - { name: tagline, label: "Red label under the name", widget: string }
+          - name: intro
+            label: Intro paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+          - { name: photo_left, label: "Black & white photo (left)", widget: image }
+          - { name: photo_left_alt, label: "Left photo description (for screen readers)", widget: string, required: false }
+          - { name: photo_right, label: "Red photo (right)", widget: image }
+          - { name: photo_right_alt, label: "Right photo description (for screen readers)", widget: string, required: false }
+
+      # ---------------- VIDEO INTERVIEWS ----------------
+      - name: videos
+        label: Video Interviews
+        file: content/videos.json
+        fields:
+          - name: series
+            label: Series
+            label_singular: Series
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Series title, widget: string }
+              - { name: subtitle, label: "Red text next to the title (optional)", widget: string, required: false }
+              - { name: blurb, label: Description, widget: text, required: false }
+              - name: videos
+                label: Videos
+                label_singular: Video
+                widget: list
+                summary: "{{fields.name}} — {{fields.label}}"
+                fields:
+                  - { name: name, label: "Band / guest name", widget: string }
+                  - { name: label, label: "Small text under the name (e.g. Episode 6)", widget: string, required: false }
+                  - { name: youtube, label: "YouTube link", widget: string, hint: "Paste the full link, e.g. https://www.youtube.com/watch?v=..." }
+
+      # ---------------- MUSIC PUBLICATIONS ----------------
+      - name: music
+        label: Music Publications
+        file: content/music.json
+        fields:
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Section heading, widget: string }
+              - name: cards
+                label: Cards
+                label_singular: Card
+                widget: list
+                summary: "{{fields.publication}} — {{fields.title}}"
+                fields: &cardFields
+                  - { name: publication, label: "Red label (publication)", widget: string, required: false }
+                  - { name: title, label: Title, widget: string }
+                  - name: text
+                    label: Text
+                    widget: list
+                    required: false
+                    field: { name: paragraph, label: Paragraph, widget: text }
+                  - { name: link, label: "Link (where the card goes)", widget: string, required: false }
+                  - { name: link_text, label: "Link wording", widget: string, required: false, default: "See Article." }
+
+      # ---------------- MY STORIES ----------------
+      - name: stories
+        label: My Stories
+        file: content/stories.json
+        fields:
+          - { name: empty_text, label: "Text shown while there are no stories", widget: string, default: "Coming soon" }
+          - name: stories
+            label: Stories
+            label_singular: Story
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields: *cardFields
+
+      # ---------------- ABOUT ----------------
+      - name: about
+        label: About Me
+        file: content/about.json
+        fields:
+          - name: paragraphs
+            label: Paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+
+      # ---------------- CONTACT ----------------
+      - name: contact
+        label: Contact
+        file: content/contact.json
+        fields:
+          - { name: email, label: "Email address (shown as 'Email')", widget: string }
+          - name: links
+            label: Links
+            label_singular: Link
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: "Name (e.g. Instagram)", widget: string }
+              - { name: url, label: Link, widget: string }

@@ -1,0 +1,132 @@
+{
+  "series": [
+    {
+      "title": "Practice Room Interviews",
+      "subtitle": "Band Practice with Sisi",
+      "blurb": "My latest video interview series focused on Magandjin/Brisbane based bands in their practice spaces.",
+      "videos": [
+        {
+          "name": "Being Jane Lane",
+          "label": "Episode 1",
+          "youtube": "https://www.youtube.com/watch?v=kTlEu9gSodk"
+        },
+        {
+          "name": "Felony",
+          "label": "Episode 2",
+          "youtube": "https://www.youtube.com/watch?v=yFdrOHgZTmY"
+        },
+        {
+          "name": "Whoroboros",
+          "label": "Episode 3",
+          "youtube": "https://www.youtube.com/watch?v=VpuqFDMfgUI"
+        },
+        {
+          "name": "Still Full From Lunch",
+          "label": "Episode 4",
+          "youtube": "https://www.youtube.com/watch?v=KzRbfyOIg8s"
+        },
+        {
+          "name": "Charlotte Meade",
+          "label": "Episode 5",
+          "youtube": "https://www.youtube.com/watch?v=QZ18N3jqk18"
+        }
+      ]
+    },
+    {
+      "title": "Zoo Love Interviews",
+      "subtitle": "",
+      "blurb": "A video interview project with Magandjin/Brisbane bands at The Zoo over the final month of the iconic venue's operation.",
+      "videos": [
+        {
+          "name": "Radium Dolls",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=pJSpeQp5log"
+        },
+        {
+          "name": "Ball Park Music",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=yXyjFQWuYr4"
+        },
+        {
+          "name": "Luke Henry",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=xyA6W17Pe6s"
+        },
+        {
+          "name": "Billie & Miranda",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=pEOCwye9LGo"
+        },
+        {
+          "name": "Evil Eddie",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=DrL0lWXvLyQ"
+        },
+        {
+          "name": "Patience & Maz",
+          "label": "",
+          "youtube": "https://www.youtube.com/watch?v=dRSSxhc--Bw"
+        }
+      ]
+    },
+    {
+      "title": "ClaySchool Interviews",
+      "subtitle": "",
+      "blurb": "Interviews with Clayschool's staff and students on their 10th/11th anniversary.",
+      "videos": [
+        {
+          "name": "Wendy",
+          "label": "@kaomoji.ceramics",
+          "youtube": "https://www.youtube.com/watch?v=JXx3yzYawEI"
+        },
+        {
+          "name": "Jade",
+          "label": "@jadeshanley",
+          "youtube": "https://www.youtube.com/watch?v=Ve69jC1_2Lg"
+        },
+        {
+          "name": "Ray",
+          "label": "@raycavillclay",
+          "youtube": "https://www.youtube.com/watch?v=FxoaUIGLpGk"
+        },
+        {
+          "name": "Rowie",
+          "label": "@rowanmisso",
+          "youtube": "https://www.youtube.com/watch?v=1F1xrhktgGs"
+        },
+        {
+          "name": "Lisa",
+          "label": "@lunaceramics",
+          "youtube": "https://www.youtube.com/watch?v=wak6j5_NIQ8"
+        },
+        {
+          "name": "Janet",
+          "label": "@potty_inc",
+          "youtube": "https://www.youtube.com/watch?v=bp-rxaCWP6o"
+        }
+      ]
+    },
+    {
+      "title": "POPSART – Twelve to Watch",
+      "subtitle": "",
+      "blurb": "This interview series was produced under the guidance and teachings of Bec Mac through Chrysalis Projects.",
+      "videos": [
+        {
+          "name": "Tjaka",
+          "label": "The Twelve",
+          "youtube": "https://www.youtube.com/watch?v=L283ZhS2H38"
+        },
+        {
+          "name": "Finnian Mullen",
+          "label": "The Twelve",
+          "youtube": "https://www.youtube.com/watch?v=WYZrZfIKJ2o"
+        },
+        {
+          "name": "Amihan Aquilizan",
+          "label": "The Twelve",
+          "youtube": "https://www.youtube.com/watch?v=2SdAijNYHyU"
+        }
+      ]
+    }
+  ]
+}
