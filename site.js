@@ -25,10 +25,10 @@ function renderChrome() {
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header>
-      <a class="logo" href="#top"><img class="logo-star" src="/images/sisi-star-logo.png" alt="">SISI <span>SPARKLE</span></a>
+      <a class="logo" href="/#top"><img class="logo-star" src="/images/sisi-star-logo.png" alt="">SISI <span>SPARKLE</span></a>
       <nav>
-        <a href="#about">About Me</a>
-        <a href="#contact">Contact Me</a>
+        <a href="/#about">About Me</a>
+        <a href="/#contact">Contact Me</a>
       </nav>
     </header>
     <div class="marquee" aria-hidden="true"><div>${run} ${run} ${run} ${run}</div></div>`);
@@ -36,9 +36,10 @@ function renderChrome() {
   document.body.insertAdjacentHTML("beforeend", `
     <footer>
       <p class="ack">I would like to acknowledge that I am creating work on the unceded lands of the Turrbal and Jagera people and that sovereignty over this land was never ceded. Always was, always will be Aboriginal Land.</p>
-      <a class="mark" href="#top" aria-label="Sisi Sparkle - back to top"><img src="/images/sisi-star-logo.png" alt="Sisi Sparkle logo"></a>
+      <a class="privacy-link" href="/privacy.html">Privacy</a>
+      <a class="mark" href="/#top" aria-label="Sisi Sparkle - back to top"><img src="/images/sisi-star-logo.png" alt="Sisi Sparkle logo"></a>
     </footer>
-    <div class="lb" id="lb" role="dialog" aria-modal="true">
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player">
       <div class="lb-inner">
         <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
         <iframe id="lb-frame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
@@ -46,13 +47,25 @@ function renderChrome() {
     </div>`);
 
   // lightbox player
-  const lb = document.getElementById("lb"), fr = document.getElementById("lb-frame");
+  // videos play through YouTube's privacy-enhanced (no-cookie) player, only after a click
+  const lb = document.getElementById("lb"), fr = document.getElementById("lb-frame"), closeBtn = document.getElementById("lb-close");
+  let opener = null;
   document.addEventListener("click", e => {
     const v = e.target.closest(".vid");
-    if (v) { fr.src = `https://www.youtube.com/embed/${v.dataset.id}?autoplay=1&rel=0`; lb.classList.add("open"); }
+    if (v) {
+      opener = v;
+      fr.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
+      fr.title = "Video: " + (v.querySelector(".t")?.textContent || "interview");
+      lb.classList.add("open");
+      closeBtn.focus();
+    }
   });
-  const close = () => { lb.classList.remove("open"); fr.src = ""; };
-  document.getElementById("lb-close").onclick = close;
+  const close = () => {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open"); fr.src = "";
+    if (opener) opener.focus();
+  };
+  closeBtn.onclick = close;
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
@@ -137,7 +150,8 @@ function wireUp() {
 
   const boxes = document.querySelectorAll(".box");
   const headerH = () => document.querySelector("header").offsetHeight;
-  const scrollToEl = el => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH() - 20, behavior: "smooth" });
+  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const scrollToEl = el => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH() - 20, behavior: smooth });
 
   boxes.forEach(b => b.addEventListener("click", () => {
     // clicking the already-open box closes it again
@@ -151,6 +165,8 @@ function wireUp() {
 }
 
 renderChrome();
-renderContent()
-  .catch(err => console.error("Could not load site content", err))
-  .finally(wireUp);
+if (document.getElementById("work")) {   // home page only
+  renderContent()
+    .catch(err => console.error("Could not load site content", err))
+    .finally(wireUp);
+}

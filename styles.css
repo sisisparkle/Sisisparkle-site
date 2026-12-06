@@ -1,5 +1,6 @@
 :root{
   --red:#e41b17;
+  --red-ink:#c41512;   /* slightly deeper red for small text, meets WCAG AA contrast */
   --ink:#111;
   --paper:#f4efe6;
   --paper-2:#ebe3d4;
@@ -63,7 +64,7 @@ nav a:hover{transform:rotate(-2deg) scale(1.05)}
 .hero h1 .name{text-shadow:.045em .045em 0 var(--red)}
 .tag{
   display:inline-block;margin:26px 0 22px;font-family:"Archivo Black";text-transform:uppercase;
-  background:var(--red);color:var(--paper);padding:6px 12px;transform:rotate(-1.5deg);font-size:15px;
+  background:var(--red-ink);color:var(--paper);padding:6px 12px;transform:rotate(-1.5deg);font-size:15px;
 }
 .intro p{font-size:19px;line-height:1.55;max-width:560px;margin-bottom:12px}
 
@@ -124,7 +125,7 @@ nav a:hover{transform:rotate(-2deg) scale(1.05)}
 }
 .series-head h4 a{text-decoration:none}
 .series-head h4 a:hover{color:var(--red)}
-.series-head .more{font-family:"Archivo Black";color:var(--red);text-transform:uppercase;font-size:14px}
+.series-head .more{font-family:"Archivo Black";color:var(--red-ink);text-transform:uppercase;font-size:14px}
 .series > p{max-width:640px;margin:10px 0 20px;line-height:1.5}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
@@ -153,7 +154,7 @@ nav a:hover{transform:rotate(-2deg) scale(1.05)}
 }
 a.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--red)}
 .card .pub{font-family:"Archivo Black";text-transform:uppercase;font-size:12px;
-  background:var(--red);color:var(--paper);display:inline-block;padding:3px 8px}
+  background:var(--red-ink);color:var(--paper);display:inline-block;padding:3px 8px}
 .card h5{font-family:"Anton";text-transform:uppercase;font-size:30px;line-height:1;margin:14px 0 10px}
 .card p{font-size:14px;line-height:1.45}
 .card .go{margin-top:14px;font-family:"Archivo Black";font-size:13px;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
@@ -221,3 +222,26 @@ footer .mark img{width:100%;filter:drop-shadow(5px 5px 0 rgba(17,17,17,.9))}
   animation:wobble 6s ease-in-out infinite;
 }
 @keyframes wobble{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg) scale(1.04)}}
+
+/* ---------- PRIVACY LINK ---------- */
+footer .privacy-link{display:inline-block;margin-top:14px;font-family:"Archivo Black";text-transform:uppercase;font-size:12px;
+  text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+
+/* ---------- ACCESSIBILITY ---------- */
+:focus-visible{outline:3px dashed var(--red-ink);outline-offset:4px}
+header :focus-visible,.contact-block :focus-visible,.box.active:focus-visible{outline-color:var(--paper)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee div,.star-sticker{animation:none}
+  *{transition:none !important}
+}
+
+/* ---------- SIMPLE TEXT PAGE (privacy) ---------- */
+.textpage{max-width:780px;padding:60px 4vw 90px}
+.textpage h1{font-family:"Anton";text-transform:uppercase;font-size:clamp(52px,8vw,110px);line-height:.92;margin-bottom:10px}
+.textpage h1 em{font-style:normal;color:var(--red)}
+.textpage h2{font-family:"Archivo Black";text-transform:uppercase;font-size:18px;margin:34px 0 10px}
+.textpage p,.textpage li{font-size:17px;line-height:1.6;margin-bottom:10px}
+.textpage ul{padding-left:22px}
+.textpage .updated{font-size:14px;opacity:.75}
+.textpage a{text-decoration-color:var(--red);text-decoration-thickness:2px}
