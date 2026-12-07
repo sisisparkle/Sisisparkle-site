@@ -3,7 +3,9 @@ backend:
   name: github
   repo: sisisparkle/Sisisparkle-site
   branch: main
-  # login goes through Netlify's GitHub OAuth provider (default for the github backend)
+  # login goes through the small helper in /functions/api on Cloudflare Pages
+  base_url: https://sisisparkle-site.pages.dev
+  auth_endpoint: api/auth
 
 site_url: https://sisisparkle.com
 logo_url: /images/sisi-star-logo.png
