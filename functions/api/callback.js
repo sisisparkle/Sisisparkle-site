@@ -17,8 +17,8 @@ export async function onRequest({ request, env }) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "decap-cms-login" },
     body: JSON.stringify({
-      client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
+      client_id: String(env.GITHUB_CLIENT_ID || "").trim(),
+      client_secret: String(env.GITHUB_CLIENT_SECRET || "").trim(),
       code,
       redirect_uri: `${url.origin}/api/callback`,
     }),

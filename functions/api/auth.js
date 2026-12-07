@@ -8,7 +8,7 @@ export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const state = crypto.randomUUID();
   const github = new URL("https://github.com/login/oauth/authorize");
-  github.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
+  github.searchParams.set("client_id", String(env.GITHUB_CLIENT_ID).trim());
   github.searchParams.set("redirect_uri", `${url.origin}/api/callback`);
   github.searchParams.set("scope", "repo,user");
   github.searchParams.set("state", state);
