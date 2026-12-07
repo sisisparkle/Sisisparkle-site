@@ -1,9 +1,26 @@
 {
   "series": [
     {
-      "title": "Practice Room Interviews",
-      "subtitle": "Band Practice with Sisi",
-      "blurb": "My latest video interview series focused on Magandjin/Brisbane based bands in their practice spaces.",
+      "title": "Primavera Sound",
+      "subtitle": "",
+      "blurb": "",
+      "videos": [
+        {
+          "name": "Aiko el Grupo",
+          "label": "",
+          "youtube": "https://www.instagram.com/p/DZlDXsWo9qH/"
+        },
+        {
+          "name": "Bestia Bebe",
+          "label": "",
+          "youtube": "https://www.instagram.com/p/DaAW3ZwMXK7/"
+        }
+      ]
+    },
+    {
+      "title": "Band Practice with Sisi",
+      "subtitle": "",
+      "blurb": "Interview series focused on Magandjin/Brisbane based bands in their practice spaces.",
       "videos": [
         {
           "name": "Being Jane Lane",
@@ -125,23 +142,6 @@
           "name": "Amihan Aquilizan",
           "label": "The Twelve",
           "youtube": "https://www.youtube.com/watch?v=2SdAijNYHyU"
-        }
-      ]
-    },
-    {
-      "title": "Primavera Sound",
-      "subtitle": "",
-      "blurb": "",
-      "videos": [
-        {
-          "name": "Aiko el Grupo",
-          "label": "",
-          "youtube": "https://www.instagram.com/p/DZlDXsWo9qH/"
-        },
-        {
-          "name": "Bestia Bebe",
-          "label": "",
-          "youtube": "https://www.instagram.com/p/DaAW3ZwMXK7/"
         }
       ]
     }
