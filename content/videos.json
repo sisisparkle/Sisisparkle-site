@@ -127,6 +127,23 @@
           "youtube": "https://www.youtube.com/watch?v=2SdAijNYHyU"
         }
       ]
+    },
+    {
+      "title": "Primavera Sound",
+      "subtitle": "",
+      "blurb": "",
+      "videos": [
+        {
+          "name": "Aiko el Grupo",
+          "label": "",
+          "youtube": "https://www.instagram.com/p/DZlDXsWo9qH/"
+        },
+        {
+          "name": "Bestia Bebe",
+          "label": "",
+          "youtube": "https://www.instagram.com/p/DaAW3ZwMXK7/"
+        }
+      ]
     }
   ]
 }

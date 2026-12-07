@@ -13,6 +13,16 @@ function youtubeId(link) {
   return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : "");
 }
 
+// Works out where a video lives (YouTube or Instagram) and how to play it
+function videoSource(link) {
+  const s = String(link || "").trim();
+  const ig = s.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/);
+  if (ig) return { kind: "instagram", embed: `https://www.instagram.com/p/${ig[1]}/embed/`, thumb: "" };
+  const yt = youtubeId(s);
+  if (yt) return { kind: "youtube", embed: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`, thumb: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` };
+  return null;
+}
+
 async function load(name) {
   const r = await fetch(`/content/${name}.json`, { cache: "no-cache" });
   return r.json();
@@ -47,14 +57,15 @@ function renderChrome() {
     </div>`);
 
   // lightbox player
-  // videos play through YouTube's privacy-enhanced (no-cookie) player, only after a click
+  // videos only load after a click: YouTube via its privacy-enhanced (no-cookie) player, Instagram via its embed
   const lb = document.getElementById("lb"), fr = document.getElementById("lb-frame"), closeBtn = document.getElementById("lb-close");
   let opener = null;
   document.addEventListener("click", e => {
     const v = e.target.closest(".vid");
     if (v) {
       opener = v;
-      fr.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0`;
+      fr.src = v.dataset.embed;
+      lb.classList.toggle("portrait", v.dataset.kind === "instagram");   // Instagram reels are tall
       fr.title = "Video: " + (v.querySelector(".t")?.textContent || "interview");
       lb.classList.add("open");
       closeBtn.focus();
@@ -72,11 +83,14 @@ function renderChrome() {
 
 // ---------- pieces ----------
 function vidCard(v) {
-  const id = youtubeId(v.youtube);
-  if (!id) return "";
+  const src = videoSource(v.youtube);
+  if (!src) return "";
+  const thumb = v.thumbnail || src.thumb;
   return `
-    <button class="vid" data-id="${id}">
-      <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""></div>
+    <button class="vid${src.kind === "instagram" ? " ig" : ""}" data-kind="${src.kind}" data-embed="${esc(src.embed)}">
+      <div class="thumb">${thumb
+        ? `<img loading="lazy" src="${esc(thumb)}" alt="">`
+        : `<div class="ph-star" aria-hidden="true"><span>★</span><em>Instagram</em></div>`}</div>
       <div class="t">${esc(v.name)}</div>
       ${v.label ? `<div class="s">${esc(v.label)}</div>` : ""}
     </button>`;

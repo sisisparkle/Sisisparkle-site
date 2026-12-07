@@ -245,3 +245,12 @@ header :focus-visible,.contact-block :focus-visible,.box.active:focus-visible{ou
 .textpage ul{padding-left:22px}
 .textpage .updated{font-size:14px;opacity:.75}
 .textpage a{text-decoration-color:var(--red);text-decoration-thickness:2px}
+
+/* ---------- INSTAGRAM VIDEOS ---------- */
+.ph-star{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;
+  background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,#1d1d1d 12px 24px);color:var(--paper)}
+.ph-star span{font-size:64px;line-height:1;color:var(--red);-webkit-text-stroke:2px var(--paper);transition:transform .4s}
+.ph-star em{font-style:normal;font-family:"Archivo Black";text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.vid:hover .ph-star span{transform:rotate(72deg)}
+.lb.portrait .lb-inner{width:min(440px,92vw)}
+.lb.portrait .lb-inner iframe{aspect-ratio:auto;height:min(84vh,800px);background:#fff}

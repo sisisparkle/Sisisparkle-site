@@ -54,7 +54,8 @@ collections:
                 fields:
                   - { name: name, label: "Band / guest name", widget: string }
                   - { name: label, label: "Small text under the name (e.g. Episode 6)", widget: string, required: false }
-                  - { name: youtube, label: "YouTube link", widget: string, hint: "Paste the full link, e.g. https://www.youtube.com/watch?v=..." }
+                  - { name: youtube, label: "Video link (YouTube or Instagram)", widget: string, hint: "Paste the full link, e.g. https://www.youtube.com/watch?v=... or https://www.instagram.com/p/..." }
+                  - { name: thumbnail, label: "Cover image (optional)", widget: image, required: false, hint: "YouTube videos get their cover automatically. Instagram videos show a red star unless you upload a still here." }
 
       # ---------------- MUSIC PUBLICATIONS ----------------
       - name: music
