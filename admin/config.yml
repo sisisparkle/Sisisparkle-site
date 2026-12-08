@@ -48,6 +48,7 @@ collections:
               - { name: title, label: Series title, widget: string }
               - { name: subtitle, label: "Red text next to the title (optional)", widget: string, required: false }
               - { name: blurb, label: Description, widget: text, required: false }
+              - { name: featured, label: "Show on the home page", widget: boolean, default: true, required: false, hint: "Switched off, this series moves to the 'See more' page (sisisparkle.com/videos/)." }
               - name: videos
                 label: Videos
                 label_singular: Video
@@ -93,13 +94,26 @@ collections:
         file: content/stories.json
         fields:
           - { name: empty_text, label: "Text shown while there are no stories", widget: string, default: "Coming soon" }
-          - name: stories
+          - name: posts
             label: Stories
             label_singular: Story
             widget: list
             required: false
-            summary: "{{fields.title}}"
-            fields: *cardFields
+            collapsed: true
+            summary: "{{fields.date}} — {{fields.title}}"
+            hint: "The newest 3 show on the home page; every story is on sisisparkle.com/stories/."
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, picker_utc: true }
+              - { name: cover, label: "Cover photo (optional)", widget: image, required: false }
+              - { name: cover_alt, label: "Cover photo description (for screen readers)", widget: string, required: false }
+              - { name: summary, label: "Short summary (shown on the story card)", widget: text, required: false }
+              - name: body
+                label: Story
+                widget: markdown
+                buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+                editor_components: [image]
+                modes: [rich_text]
 
       # ---------------- ABOUT ----------------
       - name: about

@@ -115,6 +115,86 @@ function section(heading, body) {
     </div>`;
 }
 
+// one video series: heading, description and its grid of videos
+function seriesBlock(s) {
+  return `
+    <div class="series">
+      <div class="series-head">
+        <h4>${esc(s.title)}</h4>
+        ${s.subtitle ? `<span class="more">${esc(s.subtitle)}</span>` : ""}
+      </div>
+      ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ""}
+      <div class="grid">${(s.videos || []).map(vidCard).join("")}</div>
+    </div>`;
+}
+
+const seeMore = (href, text) => `<a class="see-more" href="${href}">${esc(text)} <span aria-hidden="true">→</span></a>`;
+
+// ---------- stories (blog posts) ----------
+const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+// newest first, each with a stable web address (slug)
+function sortedPosts(stories) {
+  const seen = {};
+  return (stories.posts || [])
+    .slice()
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+    .map((p, i) => {
+      let slug = slugify(p.title) || "story-" + (i + 1);
+      if (seen[slug]) slug += "-" + (++seen[slug]); else seen[slug] = 1;
+      return { ...p, slug };
+    });
+}
+
+function niceDate(d) {
+  const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return "";
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function postCard(p) {
+  return `
+    <a class="card post-card" href="/stories/?p=${encodeURIComponent(p.slug)}">
+      ${p.cover ? `<div class="post-cover"><img loading="lazy" src="${esc(p.cover)}" alt="${esc(p.cover_alt || "")}"></div>` : ""}
+      ${p.date ? `<span class="pub">${esc(niceDate(p.date))}</span>` : ""}
+      <h5>${esc(p.title)}</h5>
+      ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
+      <div class="go">Read story ↗</div>
+    </a>`;
+}
+
+// Small Markdown reader for story text written in the editor
+// (headings, bold, italic, links, images, lists, quotes, lines)
+function markdown(src) {
+  const safeUrl = u => /^(https?:\/\/|mailto:|\/)/i.test(u) ? u : "";
+  const inline = text => {
+    const keep = [];
+    const hold = html => `\u0000${keep.push(html) - 1}\u0000`;
+    let s = esc(text);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g, (_, alt, url) =>
+      safeUrl(url) ? hold(`<img src="${url}" alt="${alt}" loading="lazy">`) : "");
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g, (_, t, url) =>
+      safeUrl(url) ? hold(`<a href="${url}"${/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`) : t);
+    s = s.replace(/\*\*(.+?)\*\*|__(.+?)__/g, (_, a, b) => `<strong>${a || b}</strong>`)
+         .replace(/\*(.+?)\*|(?<![\w])_(.+?)_(?![\w])/g, (_, a, b) => `<em>${a || b}</em>`)
+         .replace(/\\$/gm, "<br>").replace(/ {2,}$/gm, "<br>");
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]);
+  };
+  return String(src || "").replace(/\r/g, "").split(/\n{2,}/).map(block => {
+    const lines = block.split("\n").filter(l => l.trim());
+    if (!lines.length) return "";
+    const h = lines[0].match(/^(#{1,4})\s+(.*)/);
+    if (h && lines.length === 1) { const n = Math.min(h[1].length + 1, 4); return `<h${n}>${inline(h[2])}</h${n}>`; }
+    if (lines.length === 1 && /^(-{3,}|\*{3,})$/.test(lines[0].trim())) return "<hr>";
+    if (lines.every(l => /^\s*[-*+]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*[-*+]\s+/, ""))}</li>`).join("")}</ul>`;
+    if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) return `<ol>${lines.map(l => `<li>${inline(l.replace(/^\s*\d+[.)]\s+/, ""))}</li>`).join("")}</ol>`;
+    if (lines.every(l => /^>\s?/.test(l))) return `<blockquote>${markdown(lines.map(l => l.replace(/^>\s?/, "")).join("\n"))}</blockquote>`;
+    if (lines.length === 1 && /^!\[[^\]]*\]\([^)]+\)$/.test(lines[0].trim())) return `<figure>${inline(lines[0].trim())}</figure>`;
+    return `<p>${inline(lines.join("\n")).replace(/\n/g, " ")}</p>`;
+  }).join("\n");
+}
+
 // ---------- fill the page from /content ----------
 async function renderContent() {
   const [home, videos, music, stories, about, contact] = await Promise.all(
@@ -127,25 +207,20 @@ async function renderContent() {
   left.src = home.photo_left;  left.alt = home.photo_left_alt || "";
   right.src = home.photo_right; right.alt = home.photo_right_alt || "";
 
-  // video interviews
-  document.getElementById("panel-video").innerHTML = (videos.series || []).map(s => `
-    <div class="series">
-      <div class="series-head">
-        <h4>${esc(s.title)}</h4>
-        ${s.subtitle ? `<span class="more">${esc(s.subtitle)}</span>` : ""}
-      </div>
-      ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ""}
-      <div class="grid">${(s.videos || []).map(vidCard).join("")}</div>
-    </div>`).join("");
+  // video interviews: series switched on for the home page, the rest live on /videos/
+  const allSeries = videos.series || [];
+  const homeSeries = allSeries.filter(s => s.featured !== false);
+  document.getElementById("panel-video").innerHTML = homeSeries.map(seriesBlock).join("") +
+    (homeSeries.length < allSeries.length ? seeMore("/videos/", "See more") : "");
 
   // music publications
   document.getElementById("panel-music").innerHTML = (music.sections || []).map(sec =>
     section(sec.heading, `<div class="cards">${(sec.cards || []).map(card).join("")}</div>`)).join("");
 
-  // my stories
-  const st = stories.stories || [];
-  document.getElementById("panel-stories").innerHTML = st.length
-    ? section("", `<div class="cards">${st.map(card).join("")}</div>`)
+  // my stories: the newest three, then a button to the full stories page
+  const posts = sortedPosts(stories);
+  document.getElementById("panel-stories").innerHTML = posts.length
+    ? section("", `<div class="cards">${posts.slice(0, 3).map(postCard).join("")}</div>`) + seeMore("/stories/", "See all stories")
     : `<div class="empty"><span>${esc(stories.empty_text || "Coming soon")}</span></div>`;
 
   // about + contact
@@ -178,9 +253,55 @@ function wireUp() {
   document.querySelectorAll(".up").forEach(u => u.addEventListener("click", () => scrollToEl(document.getElementById("work"))));
 }
 
-renderChrome();
-if (document.getElementById("work")) {   // home page only
-  renderContent()
-    .catch(err => console.error("Could not load site content", err))
-    .finally(wireUp);
+// ---------- /videos/ : the series not shown on the home page ----------
+async function renderVideosPage() {
+  const videos = await load("videos");
+  const rest = (videos.series || []).filter(s => s.featured === false);
+  document.getElementById("more-videos").innerHTML = rest.length
+    ? rest.map(seriesBlock).join("")
+    : `<div class="empty"><span>Nothing here yet</span></div>`;
 }
+
+// ---------- /stories/ : every story, or one story when ?p= is set ----------
+async function renderStoriesPage() {
+  const stories = await load("stories");
+  const posts = sortedPosts(stories);
+  const box = document.getElementById("stories");
+  const slug = new URLSearchParams(location.search).get("p");
+
+  if (slug) {
+    const p = posts.find(x => x.slug === slug);
+    if (!p) {
+      box.innerHTML = `<p class="back"><a href="/stories/">← All stories</a></p><div class="empty"><span>Story not found</span></div>`;
+      return;
+    }
+    document.title = `${p.title} — SISI SPARKLE`;
+    box.innerHTML = `
+      <article class="post">
+        <p class="back"><a href="/stories/">← All stories</a></p>
+        ${p.date ? `<span class="post-date">${esc(niceDate(p.date))}</span>` : ""}
+        <h1>${esc(p.title)}</h1>
+        ${p.cover ? `<figure class="post-hero"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || "")}"></figure>` : ""}
+        <div class="post-body">${markdown(p.body)}</div>
+        <p class="back"><a href="/stories/">← All stories</a></p>
+      </article>`;
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  box.innerHTML = `
+    <p class="back"><a href="/#work">← Back to home</a></p>
+    <h1 class="page-title">My <em>Stories</em></h1>
+    ${posts.length
+      ? `<div class="cards">${posts.map(postCard).join("")}</div>`
+      : `<div class="empty"><span>${esc(stories.empty_text || "Coming soon")}</span></div>`}`;
+}
+
+renderChrome();
+const pageBuilders = {
+  home: () => renderContent().catch(err => console.error("Could not load site content", err)).finally(wireUp),
+  videos: renderVideosPage,
+  stories: renderStoriesPage,
+};
+const build = pageBuilders[document.body.dataset.page];
+if (build) Promise.resolve().then(build).catch(err => console.error("Could not load site content", err));

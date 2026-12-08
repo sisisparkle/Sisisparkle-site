@@ -254,3 +254,49 @@ header :focus-visible,.contact-block :focus-visible,.box.active:focus-visible{ou
 .vid:hover .ph-star span{transform:rotate(72deg)}
 .lb.portrait .lb-inner{width:min(440px,92vw)}
 .lb.portrait .lb-inner iframe{aspect-ratio:auto;height:min(84vh,800px);background:#fff}
+
+/* ---------- "SEE MORE" BUTTON ---------- */
+.see-more{
+  display:table;margin:6px auto 46px;text-decoration:none;
+  font-family:"Anton";text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.5px;
+  background:var(--red);color:var(--paper);border:4px solid var(--ink);padding:14px 30px;
+  box-shadow:8px 8px 0 var(--ink);transform:rotate(1.5deg);transition:transform .2s, box-shadow .2s, background .2s
+}
+.see-more span{display:inline-block;transition:transform .2s}
+.see-more:hover{background:var(--ink);box-shadow:11px 11px 0 var(--red);transform:rotate(0) translateY(-4px)}
+.see-more:hover span{transform:translateX(6px)}
+.see-more:focus-visible{outline-color:var(--ink)}
+
+/* ---------- SUB-PAGES (/videos/, /stories/) ---------- */
+.subpage{padding:50px 4vw 90px}
+.page-title{font-family:"Anton";text-transform:uppercase;font-size:clamp(52px,8vw,110px);line-height:.92;margin:6px 0 44px}
+.page-title em{font-style:normal;color:var(--red)}
+.back{margin-bottom:14px}
+.back a{font-family:"Archivo Black";text-transform:uppercase;font-size:13px;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.back a:hover{color:var(--red-ink)}
+
+/* ---------- STORY CARDS ---------- */
+.cards:has(.post-card){align-items:start}
+.post-card .post-cover{margin:-22px -22px 18px;border-bottom:3px solid var(--ink);aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+.post-card .post-cover img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.25) contrast(1.05);transition:filter .2s}
+.post-card:hover .post-cover img{filter:none}
+
+/* ---------- SINGLE STORY ---------- */
+.post{max-width:760px}
+.post-date{font-family:"Archivo Black";text-transform:uppercase;font-size:13px;background:var(--red-ink);color:var(--paper);display:inline-block;padding:3px 8px;margin-top:14px}
+.post h1{font-family:"Anton";text-transform:uppercase;font-size:clamp(44px,7vw,92px);line-height:.95;margin:14px 0 26px}
+.post-hero{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--red);margin-bottom:36px;transform:rotate(-.6deg)}
+.post-hero img{width:100%;display:block}
+.post-body p,.post-body li{font-size:18px;line-height:1.65;margin-bottom:16px}
+.post-body h2,.post-body h3,.post-body h4{font-family:"Anton";text-transform:uppercase;line-height:1;margin:38px 0 14px}
+.post-body h2{font-size:42px}
+.post-body h3{font-size:32px}
+.post-body h4{font-size:24px}
+.post-body a{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.post-body ul,.post-body ol{padding-left:24px;margin-bottom:16px}
+.post-body blockquote{border-left:8px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;font-size:21px}
+.post-body blockquote p{font-size:inherit}
+.post-body img{max-width:100%;display:block;border:3px solid var(--ink)}
+.post-body figure{margin:28px 0}
+.post-body hr{border:0;border-top:4px dashed var(--ink);margin:36px 0}
+.post .back:last-child{margin-top:46px}

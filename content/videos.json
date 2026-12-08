@@ -4,6 +4,7 @@
       "title": "Primavera Sound",
       "subtitle": "",
       "blurb": "",
+      "featured": true,
       "videos": [
         {
           "name": "Aiko el Grupo",
@@ -21,6 +22,7 @@
       "title": "Band Practice with Sisi",
       "subtitle": "",
       "blurb": "Interview series focused on Magandjin/Brisbane based bands in their practice spaces.",
+      "featured": true,
       "videos": [
         {
           "name": "Being Jane Lane",
@@ -53,6 +55,7 @@
       "title": "Zoo Love Interviews",
       "subtitle": "",
       "blurb": "A video interview project with Magandjin/Brisbane bands at The Zoo over the final month of the iconic venue's operation.",
+      "featured": false,
       "videos": [
         {
           "name": "Radium Dolls",
@@ -90,6 +93,7 @@
       "title": "ClaySchool Interviews",
       "subtitle": "",
       "blurb": "Interviews with Clayschool's staff and students on their 10th/11th anniversary.",
+      "featured": false,
       "videos": [
         {
           "name": "Wendy",
@@ -127,6 +131,7 @@
       "title": "POPSART – Twelve to Watch",
       "subtitle": "",
       "blurb": "This interview series was produced under the guidance and teachings of Bec Mac through Chrysalis Projects.",
+      "featured": false,
       "videos": [
         {
           "name": "Tjaka",
