@@ -4,7 +4,7 @@ backend:
   repo: sisisparkle/Sisisparkle-site
   branch: main
   # login goes through the small helper in /functions/api on Cloudflare Pages
-  base_url: https://sisisparkle-site.pages.dev
+  base_url: https://sisisparkle.com
   auth_endpoint: api/auth
 
 site_url: https://sisisparkle.com
