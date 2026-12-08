@@ -35,7 +35,7 @@ function renderChrome() {
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header>
-      <a class="logo" href="/#top"><img class="logo-star" src="/images/sisi-star-logo.png" alt="">SISI <span>SPARKLE</span></a>
+      <a class="logo" href="/#top"><img class="logo-star" src="/images/sisi-star-logo.png" alt=""><span class="logo-text">SISI <span>SPARKLE</span></span></a>
       <nav>
         <a href="/#about">About Me</a>
         <a href="/#contact">Contact Me</a>
@@ -211,7 +211,7 @@ async function renderContent() {
   const allSeries = videos.series || [];
   const homeSeries = allSeries.filter(s => s.featured !== false);
   document.getElementById("panel-video").innerHTML = homeSeries.map(seriesBlock).join("") +
-    (homeSeries.length < allSeries.length ? seeMore("/videos/", "See more") : "");
+    (homeSeries.length < allSeries.length ? seeMore("/videos/", "See more videos") : "");
 
   // music publications
   document.getElementById("panel-music").innerHTML = (music.sections || []).map(sec =>

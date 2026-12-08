@@ -300,3 +300,27 @@ header :focus-visible,.contact-block :focus-visible,.box.active:focus-visible{ou
 .post-body figure{margin:28px 0}
 .post-body hr{border:0;border-top:4px dashed var(--ink);margin:36px 0}
 .post .back:last-child{margin-top:46px}
+
+/* ---------- HEADER ON SMALLER SCREENS ---------- */
+header{gap:16px}
+.logo{white-space:nowrap;min-width:0}
+nav{flex-shrink:0}
+nav a{white-space:nowrap}
+@media (max-width:820px){
+  .logo{font-size:20px}
+  .logo-star{width:48px}
+  nav{gap:8px}
+  nav a{font-size:12px;padding:7px 10px}
+}
+@media (max-width:600px){
+  .logo{font-size:18px}
+  .logo-star{width:44px}
+  nav a{font-size:12px;padding:7px 9px}
+  .see-more{font-size:26px;padding:12px 22px}
+}
+@media (max-width:520px){
+  header{padding:10px 4vw}
+  .logo-star{width:52px;margin:-8px 0}
+  /* phones: the name is right below in the big heading, so the header keeps just the star */
+  .logo-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
