@@ -45,7 +45,7 @@ function renderChrome() {
 
   document.body.insertAdjacentHTML("beforeend", `
     <footer>
-      <p class="ack">I would like to acknowledge that I am creating work on the unceded lands of the Turrbal and Jagera people and that sovereignty over this land was never ceded. Always was, always will be Aboriginal Land.</p>
+      <p class="ack">I would like to acknowledge that I create work on the unceded lands of the Turrbal and Jagera people and that sovereignty over this land was never ceded. Always was, always will be Aboriginal Land.</p>
       <a class="privacy-link" href="/privacy.html">Privacy</a>
       <a class="mark" href="/#top" aria-label="Sisi Sparkle - back to top"><img src="/images/sisi-star-logo.png" alt="Sisi Sparkle logo"></a>
     </footer>
