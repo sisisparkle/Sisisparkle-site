@@ -249,16 +249,16 @@ async function renderContent() {
   const allSeries = videos.series || [];
   const homeSeries = allSeries.filter(s => s.featured !== false);
   document.getElementById("panel-video").innerHTML = homeSeries.map(seriesBlock).join("") +
-    (homeSeries.length < allSeries.length ? seeMore("/videos/", "See more videos") : "");
+    (homeSeries.length < allSeries.length ? seeMore("/videos/", "See earlier videos") : "");
 
   // music publications
   document.getElementById("panel-music").innerHTML = (music.sections || []).map(sec =>
     section(sec.heading, `<div class="cards">${(sec.cards || []).map(card).join("")}</div>`)).join("");
 
-  // my stories: the newest three, then a button to the full stories page
+  // my stories: the newest three (each story page links to all the others)
   const posts = sortedPosts(stories);
   document.getElementById("panel-stories").innerHTML = posts.length
-    ? section("", `<div class="cards">${posts.slice(0, 3).map(postCard).join("")}</div>`) + seeMore("/stories/", "See all stories")
+    ? section("", `<div class="cards">${posts.slice(0, 3).map(postCard).join("")}</div>`)
     : `<div class="empty"><span>${esc(stories.empty_text || "Coming soon")}</span></div>`;
 
   // about + contact
