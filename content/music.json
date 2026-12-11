@@ -40,13 +40,12 @@
         },
         {
           "publication": "4ZZZ",
-          "title": "Recorded interviews across a variety of 4ZZZ shows",
+          "title": "Long form interviews on 4zzz",
           "text": [
-            "An archive of recorded 4ZZZ podcasts. Including Megaherzzz and Talking Zeds.",
-            "Interview with Ameya from Keeping Brisbane Alive"
+            "An archive of recorded 4zzz interviews across Talking Zeds and Megaherzzz."
           ],
-          "link": "https://podcasts.apple.com/au/podcast/megaherzzz/id1803976664",
-          "link_text": "Megaherzzz Podcast Recordings"
+          "link": "/interviews/",
+          "link_text": "Listen."
         }
       ]
     }

@@ -54,30 +54,54 @@ function renderChrome() {
         <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
         <iframe id="lb-frame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
       </div>
+    </div>
+    <div class="lb" id="alb" role="dialog" aria-modal="true" aria-label="Audio player">
+      <div class="lb-inner alb-inner">
+        <button class="lb-close" id="alb-close" aria-label="Close">✕</button>
+        <div class="alb-cover" id="alb-cover"></div>
+        <div class="alb-meta"><div class="t" id="alb-title"></div><div class="s" id="alb-label"></div></div>
+        <audio id="alb-audio" controls preload="none"></audio>
+      </div>
     </div>`);
 
-  // lightbox player
+  // lightbox players
   // videos only load after a click: YouTube via its privacy-enhanced (no-cookie) player, Instagram via its embed
+  // audio plays from Sisi's own site (or the link she gives) in the browser's built-in player
   const lb = document.getElementById("lb"), fr = document.getElementById("lb-frame"), closeBtn = document.getElementById("lb-close");
+  const alb = document.getElementById("alb"), au = document.getElementById("alb-audio"), aClose = document.getElementById("alb-close");
   let opener = null;
   document.addEventListener("click", e => {
     const v = e.target.closest(".vid");
-    if (v) {
-      opener = v;
-      fr.src = v.dataset.embed;
-      lb.classList.toggle("portrait", v.dataset.kind === "instagram");   // Instagram reels are tall
-      fr.title = "Video: " + (v.querySelector(".t")?.textContent || "interview");
-      lb.classList.add("open");
-      closeBtn.focus();
+    if (!v) return;
+    opener = v;
+    if (v.dataset.audio) {
+      const cover = v.dataset.cover;
+      document.getElementById("alb-cover").innerHTML = cover
+        ? `<img src="${esc(cover)}" alt="">`
+        : `<div class="ph-star" aria-hidden="true"><span>★</span><em>Listen</em></div>`;
+      document.getElementById("alb-title").textContent = v.querySelector(".t")?.textContent || "";
+      document.getElementById("alb-label").textContent = v.querySelector(".s")?.textContent || "";
+      au.src = v.dataset.audio;
+      alb.classList.add("open");
+      au.play().catch(() => {});   // starts straight away where the browser allows it
+      aClose.focus();
+      return;
     }
+    fr.src = v.dataset.embed;
+    lb.classList.toggle("portrait", v.dataset.kind === "instagram");   // Instagram reels are tall
+    fr.title = "Video: " + (v.querySelector(".t")?.textContent || "interview");
+    lb.classList.add("open");
+    closeBtn.focus();
   });
   const close = () => {
-    if (!lb.classList.contains("open")) return;
-    lb.classList.remove("open"); fr.src = "";
+    if (lb.classList.contains("open")) { lb.classList.remove("open"); fr.src = ""; }
+    else if (alb.classList.contains("open")) { alb.classList.remove("open"); au.pause(); au.removeAttribute("src"); au.load(); }
+    else return;
     if (opener) opener.focus();
   };
   closeBtn.onclick = close;
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  aClose.onclick = close;
+  [lb, alb].forEach(box => box.addEventListener("click", e => { if (e.target === box) close(); }));
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
 
@@ -96,6 +120,20 @@ function vidCard(v) {
     </button>`;
 }
 
+// a square tile for a recorded (audio) interview
+function audioCard(a) {
+  const src = a.audio || a.audio_link;
+  if (!src) return "";
+  return `
+    <button class="vid aud" data-audio="${esc(src)}" data-cover="${esc(a.cover || "")}">
+      <div class="thumb square">${a.cover
+        ? `<img loading="lazy" src="${esc(a.cover)}" alt="">`
+        : `<div class="ph-star" aria-hidden="true"><span>★</span><em>Listen</em></div>`}</div>
+      <div class="t">${esc(a.name)}</div>
+      ${a.label ? `<div class="s">${esc(a.label)}</div>` : ""}
+    </button>`;
+}
+
 function card(c) {
   const inner = `
     ${c.publication ? `<span class="pub">${esc(c.publication)}</span>` : ""}
@@ -103,7 +141,7 @@ function card(c) {
     ${(c.text || []).map((t, i) => `<p${i ? ' style="margin-top:8px"' : ""}>${esc(t)}</p>`).join("")}
     ${c.link ? `<div class="go">${esc(c.link_text || "See More.")} ↗</div>` : ""}`;
   return c.link
-    ? `<a class="card" href="${esc(c.link)}" target="_blank" rel="noopener">${inner}</a>`
+    ? `<a class="card" href="${esc(c.link)}"${c.link.startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${inner}</a>`
     : `<div class="card">${inner}</div>`;
 }
 
@@ -298,7 +336,21 @@ async function renderStoriesPage() {
 }
 
 renderChrome();
+// ---------- /interviews/ : long form (audio) interviews ----------
+async function renderAudioPage() {
+  const audio = await load("audio");
+  const list = audio.interviews || [];
+  document.getElementById("audio-intro").textContent = audio.intro || "";
+  document.getElementById("audio-list").innerHTML = list.length
+    ? `<div class="grid">${list.map(audioCard).join("")}</div>`
+    : `<div class="empty"><span>Coming soon</span></div>`;
+  document.getElementById("audio-more").innerHTML = audio.more_link
+    ? `<a class="see-more" href="${esc(audio.more_link)}" target="_blank" rel="noopener">${esc(audio.more_link_text || "More episodes")} <span aria-hidden="true">↗</span></a>`
+    : "";
+}
+
 const pageBuilders = {
+  interviews: renderAudioPage,
   home: () => renderContent().catch(err => console.error("Could not load site content", err)).finally(wireUp),
   videos: renderVideosPage,
   stories: renderStoriesPage,
