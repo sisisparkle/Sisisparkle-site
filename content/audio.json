@@ -1,7 +1,5 @@
 {
   "intro": "An archive of recorded 4zzz interviews across Talking Zeds and Megaherzzz.",
-  "more_link": "https://podcasts.apple.com/au/podcast/megaherzzz/id1803976664",
-  "more_link_text": "More on the Megaherzzz podcast",
   "interviews": [
     {
       "name": "Sherelle Moody",
@@ -9,6 +7,13 @@
       "cover": "",
       "audio": "/audio/sherelle-moody-interview.m4a",
       "audio_link": ""
+    },
+    {
+      "cover": "/images/img_3725.png",
+      "audio": "/audio/ameya-interview.mp3",
+      "name": "Ameya from Keeping Brisbane Alive"
     }
-  ]
+  ],
+  "more_link": "https://podcasts.apple.com/au/podcast/megaherzzz/id1803976664",
+  "more_link_text": "More on the Megaherzzz podcast"
 }
