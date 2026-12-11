@@ -105,7 +105,7 @@ collections:
               - { name: name, label: "Guest / interview name", widget: string }
               - { name: label, label: "Small text under the name (e.g. Talking Zeds, 2024)", widget: string, required: false }
               - { name: cover, label: "Square cover image", widget: image, required: false, hint: "Any square picture. Without one the tile shows a red star." }
-              - { name: audio, label: "Audio file (MP3)", widget: file, required: false, media_folder: /audio, public_folder: /audio, hint: "Upload the MP3 here. It must be under 25 MB (about 50 minutes at 64 kbps). For longer recordings use the link box below instead." }
+              - { name: audio, label: "Audio file (MP3 or M4A)", widget: file, required: false, media_folder: /audio, public_folder: /audio, hint: "Upload the MP3 or M4A here. It must be under 25 MB. For long interviews, make a smaller copy first (mono, 40–64 kbps) or use the link box below." }
               - { name: audio_link, label: "...or a link to the audio file", widget: string, required: false, hint: "A direct link to an MP3 hosted somewhere else. Only used if no file is uploaded above." }
           - { name: more_link, label: "Button link at the bottom of the page (optional)", widget: string, required: false }
           - { name: more_link_text, label: "Button wording", widget: string, required: false }
